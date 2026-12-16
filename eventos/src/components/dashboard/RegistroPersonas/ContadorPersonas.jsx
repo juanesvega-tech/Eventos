@@ -10,6 +10,9 @@ const inicial = {
   invitados: 0,
   acompanantes: 0,
   totalPersonas: 0,
+  asistentes: 0,
+  asistentesAcompanantes: 0,
+  totalAsistentes: 0,
 };
 
 function formatearNumero(valor) {
@@ -73,12 +76,23 @@ export default function ContadorPersonas({ programacionNro }) {
           resultado.data?.total ?? invitados + acompanantes
         );
 
+        const asistentes = Number(resultado.data?.asistentes ?? 0);
+        const asistentesAcompanantes = Number(
+          resultado.data?.asistentesAcompanantes ?? 0
+        );
+        const totalAsistentes = Number(
+          resultado.data?.totalAsistentes ?? asistentes + asistentesAcompanantes
+        );
+
         const ahora = new Date();
 
         setEstadisticas({
           invitados,
           acompanantes,
           totalPersonas: total,
+          asistentes,
+          asistentesAcompanantes,
+          totalAsistentes,
         });
 
         setActualizadoEn(
@@ -236,29 +250,29 @@ export default function ContadorPersonas({ programacionNro }) {
       <div className="contador-grid">
         <article className="contador-tarjeta invitados">
           <div className="contador-tarjeta-icono">👥</div>
-          <p>Asistentes registrados</p>
+          <p>Registrados / Inscritos</p>
           <strong>
-            {formatearNumero(estadisticas.invitados)}
+            {formatearNumero(estadisticas.invitados)}{" "}/{" "}
+            {formatearNumero(estadisticas.asistentes)}
           </strong>
-          <span>Documentos únicos de asistentes</span>
         </article>
 
         <article className="contador-tarjeta acompanantes">
           <div className="contador-tarjeta-icono">🤝</div>
-          <p>Acompañantes registrados</p>
+          <p>Acompañantes registrados / Inscritos</p>
           <strong>
-            {formatearNumero(estadisticas.acompanantes)}
+            {formatearNumero(estadisticas.acompanantes)}{" "}/{" "}
+            {formatearNumero(estadisticas.asistentesAcompanantes)}
           </strong>
-          <span>Documentos únicos de acompañantes</span>
         </article>
 
         <article className="contador-tarjeta total">
           <div className="contador-tarjeta-icono">📊</div>
-          <p>Total de personas</p>
+          <p>Total de personas registradas / Inscritos</p>
           <strong>
-            {formatearNumero(estadisticas.totalPersonas)}
+            {formatearNumero(estadisticas.totalPersonas)}{" "}/{" "}
+            {formatearNumero(estadisticas.totalAsistentes)}
           </strong>
-          <span>Asistentes + acompañantes</span>
         </article>
       </div>
 
